@@ -1,282 +1,208 @@
-# 🏏 CricVision – AI Powered Cricket Analytics & Scoring Platform
+# 🏏 CricVision – Real-Time Cricket Scoring & Analytics Platform
 
-A production-ready full-stack cricket platform with real-time ball-by-ball scoring, AI analytics, tournament management, and win probability prediction.
+CricVision is a full-stack cricket scoring system designed with **production-grade architecture**.  
+It provides real-time ball-by-ball scoring, match lifecycle management, and a foundation for advanced analytics.
+
+This project focuses on **correct system design**, not just features.
+
+---
+
+## 🧠 Core Philosophy
+
+- Backend is the **single source of truth**
+- Frontend is a **pure UI layer (no business logic)**
+- All match logic (scoring, innings flow, validation) lives in backend services
+- Strict separation of concerns across layers
+
+This ensures:
+- No inconsistent match states
+- Predictable scoring behavior
+- Scalable and maintainable system
+
+---
 
 ## 🚀 Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | Next.js 14 + Tailwind CSS + Framer Motion + Recharts |
-| Backend | Python FastAPI + SQLAlchemy + WebSockets |
-| Database | PostgreSQL 16 + Redis 7 |
-| AI/ML | scikit-learn, numpy, pandas |
-| Deployment | Docker Compose |
+| Layer       | Technology |
+|------------|-----------|
+| Frontend   | Next.js 14, TypeScript, Tailwind CSS |
+| Backend    | FastAPI, SQLAlchemy |
+| Database   | PostgreSQL |
+| Realtime   | WebSockets |
+| DevOps     | Docker (optional setup) |
 
 ---
 
-## ⚡ Quick Start (Docker — Recommended)
+## ⚡ Key Features
 
-### Prerequisites
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+### 🏏 Match Scoring Engine
+- Ball-by-ball scoring system
+- Backend-controlled match state (innings, strike rotation, wickets)
+- Undo functionality handled by backend
+- No frontend calculations (prevents inconsistency)
 
-### 1. Clone and configure
-```bash
-git clone https://github.com/your-org/cricvision.git
-cd cricvision
-cp .env.example .env
-```
+### 🔄 Match Lifecycle Management
+- Match creation → toss → innings → completion
+- Backend-driven transitions (no UI assumptions)
+- Support for innings break and result declaration
 
-### 2. Start all services
-```bash
-docker-compose up -d
-```
+### 👥 Player & Team System
+- Team creation and squad management
+- Player tracking across matches
+- Structured database relationships
 
-Services start on:
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:8000
-- API Docs: http://localhost:8000/docs
-- PostgreSQL: localhost:5432
-- Redis: localhost:6379
+### 📡 Real-Time Updates
+- WebSocket-based live scoring updates
+- UI syncs directly from backend state
+- Designed for multi-device viewing
 
-### 3. Seed sample data
-```bash
-docker exec cricvision_backend python database/seed.py
-```
-
-### 4. Login with demo account
-- **Admin**: `admin` / `Admin@123`
-- **Player**: any seeded username / `Player@123`
+### 📊 Scoreboard & Timeline
+- Live scoreboard (runs, wickets, overs)
+- Ball timeline grouped by overs
+- Backend-generated match progress
 
 ---
 
-## 🛠️ Manual Setup (Development)
+## 🏗️ Architecture Overview
 
-### Backend
+Frontend (UI only)
+   ↓
+Controllers (API calls only)
+   ↓
+Backend API (FastAPI routes)
+   ↓
+Services Layer (ALL business logic)
+   ↓
+Database (PostgreSQL)
 
-```bash
+### Important Rules:
+- ❌ No business logic in frontend
+- ❌ No derived scoring logic in UI
+- ✅ Backend computes everything
+- ✅ UI reflects backend response only
+
+---
+
+## 📂 Project Structure (Simplified)
+
+backend/
+  api/                # Route handlers
+  services/           # Business logic (scoring engine, match logic)
+  database/           # Models & DB connection
+  websocket/          # Real-time updates
+
+frontend/
+  app/                # Pages (Next.js)
+  components/         # UI components
+  controllers/        # API interaction layer
+  hooks/              # State sync with backend
+
+---
+
+## ⚡ Local Setup
+
+### 1. Clone the repository
+git clone https://github.com/gabhishy-sketch/Cric_vision.git
+cd Cric_vision
+
+---
+
+### 2. Backend Setup
+
 cd backend
 
-# Create virtual environment
 python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # Mac/Linux
+venv\Scripts\activate
 
-# Install dependencies
 pip install -r requirements.txt
 
-# Configure environment
-cp ../.env.example .env
-# Edit .env with your PostgreSQL and Redis connection strings
+uvicorn main:app --reload
 
-# Start PostgreSQL and Redis (or use Docker just for those)
-docker run -d --name pg -e POSTGRES_DB=cricvision_db -e POSTGRES_USER=cricvision -e POSTGRES_PASSWORD=cricvision_pass -p 5432:5432 postgres:16-alpine
-docker run -d --name redis -p 6379:6379 redis:7-alpine
+Backend:
+http://localhost:8000  
+Docs:
+http://localhost:8000/docs  
 
-# Run the backend (auto-creates tables on startup)
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
+---
 
-# Seed sample data (in a second terminal)
-python database/seed.py
-```
+### 3. Frontend Setup
 
-API docs available at: http://localhost:8000/docs
-
-### Frontend
-
-```bash
 cd frontend
 
-# Install dependencies
 npm install
-
-# Configure environment
-# .env.local is already pre-configured for local development
-
-# Start dev server
 npm run dev
-```
 
-Frontend available at: http://localhost:3000
-
----
-
-## 🏗️ Project Structure
-
-```
-cricvision/
-├── backend/
-│   ├── main.py                  # FastAPI app entry point
-│   ├── api/
-│   │   ├── auth.py              # JWT signup/login/me
-│   │   ├── players.py           # Player profile & stats
-│   │   ├── teams.py             # Team management
-│   │   ├── matches.py           # Match creation & ball recording
-│   │   ├── tournaments.py       # Tournament/fixtures/points
-│   │   ├── analytics.py         # AI analytics endpoints
-│   │   └── admin.py             # Admin dashboard API
-│   ├── database/
-│   │   ├── models.py            # SQLAlchemy ORM models
-│   │   ├── connection.py        # DB + Redis connection
-│   │   └── seed.py              # Sample data seeder
-│   ├── services/
-│   │   ├── scoring_engine.py    # Ball stats, scorecard, highlights
-│   │   └── tournament_service.py # Points table, NRR, fixtures
-│   ├── ai_models/
-│   │   ├── win_probability.py   # Live win probability model
-│   │   └── player_classifier.py # Classification, ranking, suggestions
-│   ├── auth/
-│   │   ├── security.py          # JWT utils, bcrypt hashing
-│   │   └── dependencies.py      # FastAPI auth dependencies
-│   ├── websocket/
-│   │   ├── manager.py           # WebSocket connection manager
-│   │   └── scoring.py           # WebSocket endpoint
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── app/
-│   │   ├── page.tsx             # Landing page
-│   │   ├── (auth)/login/        # Login page
-│   │   ├── (auth)/signup/       # Signup with role selector
-│   │   ├── dashboard/           # User dashboard
-│   │   ├── matches/             # Match list
-│   │   ├── matches/[id]/        # Match detail + live scorecard
-│   │   ├── matches/[id]/score/  # Ball-by-ball scoring interface
-│   │   ├── matches/new/         # Match creation form
-│   │   ├── players/             # Player rankings list
-│   │   ├── players/[id]/        # Player profile + career charts
-│   │   ├── teams/               # Teams
-│   │   ├── tournaments/         # Tournament list
-│   │   ├── tournaments/[id]/    # Points table, fixtures, leaderboards
-│   │   ├── analytics/           # Analytics dashboard
-│   │   ├── ai-insights/         # AI win probability & predictions
-│   │   └── admin/               # Admin dashboard
-│   ├── components/ui/           # Navigation, shared UI
-│   ├── hooks/                   # useAuth, useWebSocket
-│   ├── services/api.ts          # Axios API client
-│   └── package.json
-│
-├── docker-compose.yml
-├── .env.example
-└── README.md
-```
+Frontend:
+http://localhost:3000  
 
 ---
 
-## 🤖 AI Features
+## 🔄 Match Flow
 
-### Win Probability Model
-- Logistic sigmoid based on: current score, RRR, CRR, wickets remaining, balls remaining
-- Updates in real-time via WebSocket every ball
-
-### Player Classification
-- Rule-based AI classifies players: Power Hitter, Anchor, Finisher, Death Bowler, etc.
-- Based on batting strike rate, bowling economy, and role
-
-### Smart Ranking Score
-- Composite 0-1000 score: `batting_score + bowling_score`
-- Weighted: avg, strike rate, wickets per match, economy
-
-### Improvement Suggestions
-- Personalized based on dot-ball %, boundary %, economy, and strike rate patterns
-
-### Captain Assistant
-- Recommends bowler matchups vs specific batsman type
-- Suggests batting order and fielding placements
+1. Create match  
+2. Select teams and players  
+3. Start match (toss handled in backend)  
+4. Select striker, non-striker, bowler  
+5. Record ball events  
+6. Backend updates score + match state  
+7. UI re-renders from backend response  
 
 ---
 
-## 📡 API Reference
+## 🧪 Current Status
 
-### Auth
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/auth/signup` | Register user + create player |
-| POST | `/api/auth/login` | Login → JWT token |
-| GET | `/api/auth/me` | Get current user |
-
-### Matches
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/matches/` | Create match |
-| POST | `/api/matches/{id}/toss` | Set toss + start match |
-| POST | `/api/matches/{id}/balls` | Record ball event |
-| GET | `/api/matches/{id}/scorecard` | Full scorecard |
-| GET | `/api/matches/{id}/highlights` | AI-detected highlights |
-
-### Analytics (AI)
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/analytics/player/{id}` | Player AI analytics + suggestions |
-| GET | `/api/analytics/match/{id}/win_probability` | Live win probability |
-| GET | `/api/analytics/match/{id}/phase` | Powerplay/middle/death analysis |
-| GET | `/api/analytics/match/{id}/captain_assistant` | Captain suggestions |
-
-### WebSocket
-```
-ws://localhost:8000/ws/match/{match_id}
-```
-Receives JSON events: `{ type: "ball_update", scorecard: {...}, last_ball: {...} }`
+- ✅ Core scoring engine implemented  
+- ✅ Match lifecycle mostly stable  
+- ⚠️ Some edge cases still being refined  
+- ⚠️ UI is under active rebuild (Phase-based approach)  
 
 ---
 
-## ☁️ Cloud Deployment
+## 🚧 Roadmap (Next Steps)
 
-### Frontend → Vercel
-```bash
-cd frontend
-npm run build
-vercel deploy --prod
-```
-Set environment variables in Vercel dashboard.
+### Phase 1 — UI Stabilization
+- Clean scoreboard UI
+- Remove all frontend logic leakage
+- Strict backend-driven rendering
 
-### Backend → Render / Railway
-1. Push `backend/` folder to separate GitHub repo or subdirectory
-2. Deploy as Web Service with build command: `pip install -r requirements.txt`
-3. Start command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
-4. Add environment variables (DATABASE_URL, REDIS_URL, SECRET_KEY)
+### Phase 2 — Real-Time Sync
+- Improve WebSocket reliability
+- Multi-device live sync
 
-### Database → Supabase / Neon / Railway PostgreSQL
-- Create a PostgreSQL database
-- Update `DATABASE_URL` and `ASYNC_DATABASE_URL`
-- The app auto-creates tables on first startup
+### Phase 3 — Role-Based Access
+- Scorer permissions
+- Match ownership validation
+- Secure endpoints
 
----
+### Phase 4 — Advanced Features
+- Tournament system
+- Player stats aggregation
+- Match history & analytics
 
-## 📊 Database Schema (Key Tables)
-
-```sql
-users           -- Authentication, roles (player/admin/scorer)
-players         -- Career stats, classification, rank score
-teams           -- Team roster, captain, vice-captain
-team_players    -- Many-to-many: teams <-> players
-matches         -- Match metadata, status, result
-ball_events     -- Every delivery: runs, extras, wickets
-tournaments     -- League/knockout tournament config
-tournament_teams -- Points table: W/L/NRR per team
-```
+### Phase 5 — AI Layer (Planned)
+- Win probability model
+- Player performance insights
+- Smart recommendations
 
 ---
 
-## 🧪 Testing
+## 🎯 Goal
 
-```bash
-# Backend
-cd backend
-pip install pytest pytest-asyncio httpx
-pytest tests/ -v
-
-# Frontend build check
-cd frontend
-npm run build
-```
+To build a **CricHeroes-level platform** with:
+- Reliable scoring engine
+- Strong backend architecture
+- Real-time multi-user experience
 
 ---
 
-## 🎯 Demo Credentials
+## ⚠️ Note
 
-| Role | Username | Password |
-|------|----------|----------|
-| Admin | `admin` | `Admin@123` |
-| Player | Any seeded player name | `Player@123` |
+This project prioritizes **correct architecture over quick features**.  
+Some UI parts are intentionally simple while backend systems are being stabilized.
 
-> Seeded data includes: **60 players**, **5 teams**, **1 tournament**, **10 matches** with full ball-by-ball events
+---
+
+## 👨‍💻 Author
+
+Built by Abhi  
+Focused on building production-grade systems, not shortcuts.
