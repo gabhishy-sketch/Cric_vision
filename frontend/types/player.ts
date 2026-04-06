@@ -1,0 +1,1 @@
+// Types representing Player and Squad models.

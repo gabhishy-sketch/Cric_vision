@@ -1,0 +1,1 @@
+SERVICE LAYER: Handles local browser storage and caching.

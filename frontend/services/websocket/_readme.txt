@@ -1,0 +1,1 @@
+SERVICE LAYER: Handles real-time sockets.

@@ -1,0 +1,1 @@
+// Modal UI for selecting how a batsman was dismissed.

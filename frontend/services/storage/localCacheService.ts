@@ -1,0 +1,1 @@
+// Service for managing offline or cached data in localStorage/IndexedDB.

@@ -1,0 +1,1 @@
+SERVICE LAYER: Handles backend rest communication. Must NOT contain cricket rules.

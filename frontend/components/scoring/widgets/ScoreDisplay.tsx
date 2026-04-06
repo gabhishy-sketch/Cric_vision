@@ -1,0 +1,1 @@
+// Read-only widget displaying the main team score (e.g. 150/4).

@@ -1,0 +1,1 @@
+UI LAYER: Selectors for choosing players. Must emit selection events to the controller.

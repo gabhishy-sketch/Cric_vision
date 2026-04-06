@@ -1,0 +1,1 @@
+HOOKS LAYER: Custom React hooks for accessing stores and services cleanly within components.

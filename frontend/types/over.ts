@@ -1,0 +1,1 @@
+// Types representing Over aggregations.

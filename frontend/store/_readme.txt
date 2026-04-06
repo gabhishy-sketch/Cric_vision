@@ -1,0 +1,1 @@
+STORE LAYER: Holds global application state (e.g. Zustand, Redux, or Context).

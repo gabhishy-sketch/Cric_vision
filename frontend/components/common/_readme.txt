@@ -1,0 +1,1 @@
+UI LAYER (components + app): Responsible only for rendering UI. Must NOT call backend APIs directly. Must NOT contain cricket logic. Must emit events to controllers.

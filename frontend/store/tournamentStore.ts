@@ -1,0 +1,1 @@
+// Global state store for active tournament contexts.

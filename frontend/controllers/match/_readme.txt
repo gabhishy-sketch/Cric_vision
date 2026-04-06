@@ -1,0 +1,1 @@
+CONTROLLER LAYER: Orchestrates actions between UI, engines, and services. Handles application flow.

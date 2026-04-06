@@ -1,0 +1,1 @@
+// Common reusable UI Button component. Emits onClick events. No business logic.

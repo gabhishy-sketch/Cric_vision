@@ -1,0 +1,1 @@
+// Types representing Ball Event payloads.

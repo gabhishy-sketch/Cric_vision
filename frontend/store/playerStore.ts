@@ -1,0 +1,1 @@
+// Global state store for loaded squad dictionaries.

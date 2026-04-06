@@ -1,0 +1,1 @@
+// React hook for fetching and caching player data.

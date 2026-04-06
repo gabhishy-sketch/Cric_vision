@@ -1,0 +1,1 @@
+// Global state store for the ball-by-ball progress.

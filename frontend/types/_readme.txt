@@ -1,0 +1,1 @@
+TYPES LAYER: TypeScript interfaces and domain models.

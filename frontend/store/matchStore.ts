@@ -1,0 +1,1 @@
+// Global state store for the active match metadata.
